@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloxyPlus — Opening Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #030504;
+    --black-2: #0a0f0c;
+    --green: #21e065;
+    --green-dim: #127a3a;
+    --green-glow: #21e06555;
+    --white: #f4fff8;
+    --gray: #7a897f;
+  }
+ 
+  *{ margin:0; padding:0; box-sizing:border-box; }
+ 
+  html, body{
+    height:100%;
+    background: var(--black);
+    overflow: hidden;
+  }
+ 
+  body{
+    position: relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--white);
+  }
+ 
+  /* ambient background texture */
+  .bg-glow{
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 800px 500px at 50% 35%, var(--green-glow), transparent 60%),
+      radial-gradient(ellipse 600px 600px at 85% 85%, #ffffff08, transparent 70%);
+    pointer-events:none;
+  }
+ 
+  .grid-overlay{
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(to right, #ffffff08 1px, transparent 1px),
+      linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%);
+    pointer-events:none;
+  }
+ 
+  .scanline{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      #ffffff05 3px,
+      transparent 4px
+    );
+  }
+ 
+  .stage{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding: 0 24px;
+  }
+ 
+  /* logo + orbit rings, echoing the mark's crossing swooshes */
+  .mark{
+    position:relative;
+    width: 168px;
+    height: 168px;
+    margin-bottom: 44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+ 
+  .mark img{
+    width: 128px;
+    height: 128px;
+    border-radius: 26px;
+    position:relative;
+    z-index:3;
+    filter: drop-shadow(0 0 28px var(--green-glow));
+    animation: float 6s ease-in-out infinite;
+  }
+ 
+  .ring{
+    position:absolute;
+    border-radius:50%;
+    border: 1px solid transparent;
+  }
+ 
+  .ring-a{
+    width: 168px;
+    height: 168px;
+    border-top-color: var(--green);
+    border-right-color: var(--green);
+    opacity: 0.55;
+    animation: spin 9s linear infinite;
+  }
+ 
+  .ring-b{
+    width: 200px;
+    height: 200px;
+    border-bottom-color: var(--white);
+    border-left-color: var(--white);
+    opacity: 0.28;
+    animation: spin-rev 13s linear infinite;
+  }
+ 
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  @keyframes spin-rev{ to{ transform: rotate(-360deg); } }
+  @keyframes float{
+    0%, 100%{ transform: translateY(0px); }
+    50%{ transform: translateY(-8px); }
+  }
+ 
+  .eyebrow{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 22px;
+  }
+ 
+  h1{
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-shadow: 0 0 40px var(--green-glow);
+  }
+ 
+  h1 .dots span{
+    display:inline-block;
+    color: var(--green);
+    animation: blink 1.6s infinite;
+  }
+  h1 .dots span:nth-child(2){ animation-delay: 0.2s; }
+  h1 .dots span:nth-child(3){ animation-delay: 0.4s; }
+ 
+  @keyframes blink{
+    0%, 100%{ opacity: 0.2; }
+    50%{ opacity: 1; }
+  }
+ 
+  .rule{
+    width: 72px;
+    height: 2px;
+    margin: 28px 0 22px;
+    background: linear-gradient(to right, transparent, var(--green), transparent);
+  }
+ 
+  .brand{
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    color: var(--gray);
+  }
+ 
+  .brand span{
+    color: var(--green);
+  }
+ 
+  footer{
+    position:absolute;
+    bottom: 28px;
+    left:0; right:0;
+    text-align:center;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #3f4a43;
+    z-index: 2;
+  }
+ 
+  @media (prefers-reduced-motion: reduce){
+    .mark img, .ring-a, .ring-b, h1 .dots span{
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+ 
+  <div class="bg-glow"></div>
+  <div class="grid-overlay"></div>
+  <div class="scanline"></div>
+ 
+  <main class="stage">
+    <div class="mark">
+      <div class="ring ring-b"></div>
+      <div class="ring ring-a"></div>
+      <img src="bloxyplus-logo.png" alt="BloxyPlus logo">
+    </div>
+ 
+    <div class="eyebrow">Something new is loading</div>
+ 
+    <h1>Opening Soon<span class="dots"><span>.</span><span>.</span><span>.</span></span></h1>
+ 
+    <div class="rule"></div>
+ 
+    <div class="brand">Bloxy<span>Plus</span></div>
+  </main>
+ 
+  <footer>© 2026 BloxyPlus</footer>
+ 
+</body>
+</html>
+ 
